@@ -1,11 +1,13 @@
 import { Elysia } from "elysia";
 import { env } from "./config/env";
 import { healthModule } from "./modules/health";
+import { usersRoute } from "./routes/users-route";
 import { errorHandler } from "./utils/errors";
 
 const app = new Elysia()
   .use(errorHandler)
   .use(healthModule)
+  .use(usersRoute)
   .listen(env.port);
 
 console.log(

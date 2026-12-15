@@ -1,9 +1,18 @@
 import { Elysia } from "elysia";
 import { env } from "../config/env";
+import { EmailAlreadyExistsError } from "../services/users-service";
 
 /** Global error handler plugin for standardized HTTP error responses. */
 export const errorHandler = new Elysia({ name: "error-handler" }).onError(
+  { as: "global" },
   ({ code, error, set }) => {
+    if (error instanceof EmailAlreadyExistsError) {
+      set.status = error.status;
+      return {
+        error: error.message,
+      };
+    }
+
     if (code === "VALIDATION") {
       set.status = 400;
       return {

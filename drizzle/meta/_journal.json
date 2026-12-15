@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1797323933864,
+      "tag": "0000_long_jane_foster",
+      "breakpoints": true
+    }
+  ]
+}
